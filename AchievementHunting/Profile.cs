@@ -38,6 +38,7 @@ namespace AchievementHunting
             lbNickname.Visible = false;
             lbCountGames.Visible = false;
             lbLastBeatenGame.Visible = false;
+            lbMaxAchieveBeatenGame.Visible = false;
             if (friend != null && ggd != null)
             {
                 try
@@ -64,6 +65,7 @@ namespace AchievementHunting
             lbNickname.Visible = true;
             lbCountGames.Visible = true;
             lbLastBeatenGame.Visible = true;
+            lbMaxAchieveBeatenGame.Visible = true;
             bigProfileImage.ImageLocation = user.ProfileFullImageUrl;
             lbNickname.Text = user.Nickname;
             RefreshProfile();
@@ -72,15 +74,39 @@ namespace AchievementHunting
         {
             int totalGames = games.Count(g => g.HasAchievements);
             int unlockedGames = games.Count(g => g.HasAchievements && g.UnlockedAchievements >= g.TotalAchievements);
-            lbCountGames.Text = $"Beaten/Total Games: {unlockedGames}/{totalGames}";
+
+            var progress = new GamesBar
+            {
+                Location = lbCountGames.Location,
+                Size = new Size(ClientSize.Width - lbCountGames.Left - 20, 45),
+            };
+            progress.SetData(new List<GamesBar.Segment>
+            {
+                new GamesBar.Segment($"Beaten ({unlockedGames})", unlockedGames, Color.FromArgb(26, 159, 255)),
+                new GamesBar.Segment($"Unbeaten ({totalGames - unlockedGames})", totalGames - unlockedGames, Color.FromArgb(9, 56, 89))
+            });
+
+            Controls.Remove(lbCountGames);
+            lbCountGames.Dispose();
+            Controls.Add(progress);
+
             Game? lastBeatenGame = games.Where(g => g.HasAchievements && g.UnlockedAchievements >= g.TotalAchievements && g.BeatedAt.HasValue)
                                         .OrderByDescending(g => g.BeatedAt).FirstOrDefault();
+            Game? maxAchieveBeatenGame = games.Where(g => g.HasAchievements && g.UnlockedAchievements >= g.TotalAchievements)
+                                        .OrderByDescending(g => g.TotalAchievements).FirstOrDefault();
             if (lastBeatenGame != null)
             {
                 LBGImage.ImageLocation = $"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{lastBeatenGame.ID}/header.jpg";
                 lbLastBeatenGame.Text = $"Last Beaten Game: {lastBeatenGame.Name}";
             }
             else lbLastBeatenGame.Text = "Last Beaten Game: N/A";
+
+            if (maxAchieveBeatenGame != null)
+            {
+                MABGImage.ImageLocation = $"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{maxAchieveBeatenGame.ID}/header.jpg";
+                lbMaxAchieveBeatenGame.Text = $"Max Achievements Beaten Game: {maxAchieveBeatenGame.Name}";
+            }
+            else lbMaxAchieveBeatenGame.Text = "Max Achievements Beaten Game: N/A";
         }
         private void CalculateBeatenGames()
         {

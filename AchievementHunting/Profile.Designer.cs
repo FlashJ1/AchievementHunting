@@ -34,8 +34,11 @@
             lbCountGames = new Label();
             LBGImage = new PictureBox();
             lbLastBeatenGame = new Label();
+            lbMaxAchieveBeatenGame = new Label();
+            MABGImage = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)bigProfileImage).BeginInit();
             ((System.ComponentModel.ISupportInitialize)LBGImage).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)MABGImage).BeginInit();
             SuspendLayout();
             // 
             // bigProfileImage
@@ -85,11 +88,31 @@
             lbLastBeatenGame.TabIndex = 5;
             lbLastBeatenGame.Text = "Last Beaten Game";
             // 
+            // lbMaxAchieveBeatenGame
+            // 
+            lbMaxAchieveBeatenGame.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            lbMaxAchieveBeatenGame.Location = new Point(478, 143);
+            lbMaxAchieveBeatenGame.Name = "lbMaxAchieveBeatenGame";
+            lbMaxAchieveBeatenGame.Size = new Size(460, 77);
+            lbMaxAchieveBeatenGame.TabIndex = 6;
+            lbMaxAchieveBeatenGame.Text = "Max Achievement Beaten Game";
+            // 
+            // MABGImage
+            // 
+            MABGImage.Location = new Point(478, 223);
+            MABGImage.Name = "MABGImage";
+            MABGImage.Size = new Size(460, 215);
+            MABGImage.SizeMode = PictureBoxSizeMode.StretchImage;
+            MABGImage.TabIndex = 7;
+            MABGImage.TabStop = false;
+            // 
             // Profile
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(484, 451);
+            ClientSize = new Size(948, 451);
+            Controls.Add(MABGImage);
+            Controls.Add(lbMaxAchieveBeatenGame);
             Controls.Add(lbLastBeatenGame);
             Controls.Add(LBGImage);
             Controls.Add(lbCountGames);
@@ -103,6 +126,7 @@
             Load += Profile_Load;
             ((System.ComponentModel.ISupportInitialize)bigProfileImage).EndInit();
             ((System.ComponentModel.ISupportInitialize)LBGImage).EndInit();
+            ((System.ComponentModel.ISupportInitialize)MABGImage).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -114,5 +138,7 @@
         private Label lbCountGames;
         private PictureBox LBGImage;
         private Label lbLastBeatenGame;
+        private Label lbMaxAchieveBeatenGame;
+        private PictureBox MABGImage;
     }
 }

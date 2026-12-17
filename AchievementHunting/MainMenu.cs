@@ -91,6 +91,13 @@ namespace AchievementHunting
             var updatedGame = affectedGames.First();
             if (updatedGame.Percent >= 100)
             {
+                imageHeader.Visible = false;
+                btnLaunchGame.Visible = false;
+                btnAchieveList.Visible = false;
+
+                btnLaunchGame.Enabled = false;
+                btnAchieveList.Enabled = false;
+
                 var lastAchievement = updatedGame.Achievements.Where(a => a.Achieved && a.AchievedAt.HasValue)
                                                               .OrderByDescending(a => a.AchievedAt).FirstOrDefault();
                 foreach (var game in affectedGames) game.BeatedAt = lastAchievement?.AchievedAt;

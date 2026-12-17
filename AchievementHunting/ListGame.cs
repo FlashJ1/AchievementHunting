@@ -31,7 +31,6 @@ namespace AchievementHunting
         {
             this.Text = "List Games";
             imageList1.ImageSize = new Size(32, 32);
-            this.AutoScroll = true;
             cbOrientation.SelectedIndex = 0;
         }
         public void AddGameBySheets(Game game)

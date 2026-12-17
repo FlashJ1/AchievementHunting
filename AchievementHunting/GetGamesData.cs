@@ -12,7 +12,7 @@ namespace AchievementHunting
     public class GetGamesData
     {
         private readonly HttpClient _httpClient = new HttpClient();
-        private const string APIKey = "1CF2DA3D10A0FA93C7FFB0D50D5A3E40";
+        private const string APIKey = "5C09371A69A202BC6A50E783268696E9";
         public List<Game> Games { get; private set; } = new List<Game>();
         List<Game> randGames = new List<Game>();
         List<Game> gamesToSave = new List<Game>();
